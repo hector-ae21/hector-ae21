@@ -3,10 +3,14 @@
  *
  * The distinguishing rule, and the reason none of this is a third-party widget:
  * every commit figure is *this user's own*, pulled per author out of
- * /stats/contributors, never the repository totals. Counting a repository's
+ * /stats/contributors (or the author's commit listing), never the repository
+ * totals. Counting a repository's
  * whole history as personal output would be flattering and false — most of these
  * repositories have other authors, and three of them are forks whose history
  * predates any of this work.
+ *
+ * Only public repositories are read into the result, so a token that can see
+ * private ones produces the same page as one that cannot.
  *
  * The return value stays a plain serialisable object on purpose: PROFILE_DUMP
  * writes it to disk and PROFILE_FIXTURE reads it back, so layout work can happen
@@ -19,26 +23,55 @@ const LANGUAGE_RANK_LIMIT = 6;
 const REPOSITORY_RANK_LIMIT = 10;
 const SEARCH_PAGE_SIZE = 100;
 const SEARCH_MAX_PAGES = 10;
+const PAGE_SIZE = 100;
+const RECENT_WINDOW_DAYS = 30;
+const DAY_MS = 86400000;
+
+const PINNED_QUERY = `query($login: String!) {
+  user(login: $login) {
+    pinnedItems(first: 6, types: REPOSITORY) { nodes { ... on Repository { nameWithOwner } } }
+  }
+}`;
+
+/** The Sunday 00:00 UTC that opens the week of `date`, in seconds: the key
+ *  /stats/contributors buckets by. */
+function weekStart(date) {
+  const sunday = new Date(date);
+  sunday.setUTCHours(0, 0, 0, 0);
+  sunday.setUTCDate(sunday.getUTCDate() - sunday.getUTCDay());
+  return Math.floor(sunday.getTime() / 1000);
+}
+
+/** A repository as named on this profile: qualified with the owner for anything
+ *  not in this account, since a row reading "core" says nothing about whose. */
+function displayName(repo, login) {
+  return repo.owner.login.toLowerCase() === login.toLowerCase() ? repo.name : repo.full_name;
+}
 
 export class ProfileCollector {
   #github;
   #npm;
   #log;
 
-  constructor({ github, npm, log }) {
+  #now;
+
+  constructor({ github, npm, log, now = () => new Date() }) {
     this.#github = github;
     this.#npm = npm;
     this.#log = log;
+    this.#now = now;
   }
 
   async collect(profile) {
     const login = profile.login;
     this.#log.step(`Fetching ${login} …`);
 
+    const since = new Date(this.#now().getTime() - RECENT_WINDOW_DAYS * DAY_MS);
+    const launcher = await this.#launcher(profile);
     const candidates = await this.#repositories(profile);
     this.#log.detail(`${candidates.length} public repository candidates discovered`);
 
-    const totals = await this.#walkRepositories(candidates, login);
+    const totals = await this.#walkRepositories(candidates, login, since);
     const repos = totals.repos;
     this.#log.detail(`${repos.length} repositories with attributed commits`);
     const timeline = this.#timeline(totals.weeks);
@@ -48,16 +81,17 @@ export class ProfileCollector {
     // here that measures work landing somewhere rather than work happening.
     // Authored would be the flattering number; merged is the one that means
     // something.
-    const prs = await this.#github.get(
-      `/search/issues?q=${encodeURIComponent(`type:pr author:${login} is:merged`)}&per_page=1`
-    );
+    const prsMerged = await this.#mergedPullRequests(login);
 
     return {
       login,
       repos,
       packages,
-      prsMerged: prs?.total_count ?? 0,
-      recent: this.#recentlyPushed(repos, profile),
+      prsMerged,
+      recent: this.#recentlyCommitted(totals.activity, profile, launcher.skipped),
+      locked: launcher.locked,
+      lately: this.#lately(totals.activity, profile, launcher),
+      commits30d: totals.activity.reduce((s, a) => s + a.commits30d, 0),
       downloads30d: packages.reduce((s, p) => s + (p.downloads || 0), 0),
       commitsTotal: totals.mine,
       commits12mo: timeline.reduce((s, w) => s + w.total, 0),
@@ -66,15 +100,106 @@ export class ProfileCollector {
       orgs: [...totals.owners].filter((o) => o !== login.toLowerCase()).length,
       timeline,
       languages: this.#rank(totals.languages, LANGUAGE_RANK_LIMIT),
-      perRepo: this.#rank(totals.perRepo, REPOSITORY_RANK_LIMIT),
+      perRepo: this.#rank(new Map(totals.activity
+        .filter((a) => a.commits30d > 0)
+        .map((a) => [displayName(a.repo, login), a.commits30d])), REPOSITORY_RANK_LIMIT),
     };
   }
 
-  /** Discover every public repository GitHub attributes a commit to this user.
-   *  Search only chooses candidates; /stats/contributors below remains the
-   *  source of truth for the actual figures. */
+  /**
+   * Everything the launcher and the Lately table need to know about names listed
+   * by hand or pinned on GitHub. Names are lower-cased, and listed ones are
+   * resolved through the API so that a renamed repository still matches.
+   *
+   * `locked` holds the pinned entries, as written, that are not public.
+   */
+  async #launcher(profile) {
+    const q = profile.quickAccess ?? {};
+    const locked = [];
+    const pinned = new Set();
+    for (const { repo: name } of q.pinned ?? []) {
+      const repo = await this.#github.get(`/repos/${name}`, { quiet: [404] });
+      if (!repo) this.#log.warn(`${name} is not visible to this token — shown with a padlock`);
+      if (!repo || repo.private) locked.push(name.toLowerCase());
+      pinned.add(name.toLowerCase());
+      if (repo) pinned.add(repo.full_name.toLowerCase());
+    }
+
+    const excluded = await this.#currentNames(q.exclude);
+    const hidden = await this.#currentNames(profile.lately?.hideMessages);
+    const onGitHub = await this.#pinnedOnGitHub(profile.login);
+
+    return { locked, excluded, hidden, skipped: new Set([...pinned, ...excluded, ...onGitHub]) };
+  }
+
+  async #currentNames(names = []) {
+    const all = new Set();
+    for (const name of names) {
+      all.add(name.toLowerCase());
+      const repo = await this.#github.get(`/repos/${name}`, { quiet: [404] });
+      if (repo) all.add(repo.full_name.toLowerCase());
+    }
+    return all;
+  }
+
+  /** Zero, which drops the tile, when the search fails. */
+  async #mergedPullRequests(login) {
+    const query = encodeURIComponent(`type:pr author:${login} is:merged is:public`);
+    let reason = "no result";
+    try {
+      const result = await this.#github.get(`/search/issues?q=${query}&per_page=1`);
+      if (result) return result.total_count ?? 0;
+    } catch (error) {
+      reason = error.message;
+    }
+    this.#log.warn(`merged pull requests unavailable, the tile is left out: ${reason}`, { annotate: true });
+    return 0;
+  }
+
+  async #pinnedOnGitHub(login) {
+    try {
+      const data = await this.#github.graphql(PINNED_QUERY, { login });
+      return (data?.user?.pinnedItems?.nodes ?? [])
+        .map((n) => n?.nameWithOwner?.toLowerCase())
+        .filter(Boolean);
+    } catch (error) {
+      this.#log.warn(`pinned repositories unavailable: ${error.message}`, { annotate: true });
+      return [];
+    }
+  }
+
+  /**
+   * Candidate repositories: those in the latest public commits, the user's own
+   * and those of the listed organisations. Commit Search exposes only the latest
+   * 1000 commits, so on its own it loses older repositories as activity grows.
+   * Which candidates count is decided later, by attributed commits.
+   */
   async #repositories(profile) {
     const login = profile.login;
+    const repos = new Map();
+    const add = (repo) => {
+      if (repo && !repo.private) repos.set(repo.full_name.toLowerCase(), repo);
+    };
+
+    const listings = [`/users/${login}/repos?type=owner`];
+    for (const { url } of profile.nav?.organizations?.path ?? []) {
+      listings.push(`/orgs/${new URL(url).pathname.split("/")[1]}/repos?type=public`);
+    }
+    for (const listing of listings) {
+      (await this.#list(listing)).forEach(add);
+    }
+
+    for (const fullName of await this.#searchedNames(login)) {
+      if (repos.has(fullName.toLowerCase())) continue;
+      const repo = await this.#github.get(`/repos/${fullName}`);
+      if (repo && !repo.private) add(repo);
+      else this.#log.warn(`${fullName} is unreadable or private — dropped from the charts`);
+    }
+
+    return [...repos.values()];
+  }
+
+  async #searchedNames(login) {
     const query = encodeURIComponent(`author:${login} is:public`);
     const names = new Set();
     let reportedTotal = 0;
@@ -96,67 +221,137 @@ export class ProfileCollector {
     }
 
     if (reportedTotal > SEARCH_PAGE_SIZE * SEARCH_MAX_PAGES) {
-      this.#log.warn(
-        `GitHub found ${reportedTotal} public commits, but Commit Search exposes at most ${SEARCH_PAGE_SIZE * SEARCH_MAX_PAGES}; older repositories may be missing`
+      this.#log.detail(
+        `${reportedTotal} public commits, Commit Search exposes ${SEARCH_PAGE_SIZE * SEARCH_MAX_PAGES}: older third-party repositories are not discovered`
       );
     }
 
-    const repos = [];
-    for (const fullName of names) {
-      const repo = await this.#github.get(`/repos/${fullName}`);
-      if (repo && !repo.private) repos.push(repo);
-      else this.#log.warn(`${fullName} is unreadable or private — dropped from the charts`);
-    }
-
-    return repos;
+    return names;
   }
 
-  async #walkRepositories(repos, login) {
+  /** Every page of a listing. An unreadable page stops the run: carrying on
+   *  would publish figures with part of the data missing. */
+  async #list(path) {
+    const items = [];
+    for (let page = 1; ; page += 1) {
+      const batch = await this.#page(path, page);
+      items.push(...batch);
+      if (batch.length < PAGE_SIZE) return items;
+    }
+  }
+
+  async #page(path, page) {
+    const url = `${path}${path.includes("?") ? "&" : "?"}per_page=${PAGE_SIZE}&page=${page}`;
+    const batch = await this.#github.get(url);
+    if (!Array.isArray(batch)) {
+      throw new Error(`Could not read ${url}. Refusing to render incomplete figures.`);
+    }
+    return batch;
+  }
+
+  #commitsPath(repo, login) {
+    return `/repos/${repo.full_name}/commits?author=${login}`;
+  }
+
+  /** The user's commits in a repository, merges excluded. */
+  async #ownCommits(repo, login, since) {
+    const window = since ? `&since=${since.toISOString()}` : "";
+    const commits = await this.#list(`${this.#commitsPath(repo, login)}${window}`);
+    return commits.filter((c) => (c.parents?.length ?? 0) < 2);
+  }
+
+  /** The user's most recently authored non-merge commit, or null. Reads only as
+   *  far as the first page that holds one. */
+  async #lastCommit(repo, login) {
+    for (let page = 1; ; page += 1) {
+      const batch = await this.#page(this.#commitsPath(repo, login), page);
+      const own = batch.filter((c) => (c.parents?.length ?? 0) < 2);
+      if (own.length) {
+        const latest = own.reduce((a, b) =>
+          Date.parse(b.commit.author.date) > Date.parse(a.commit.author.date) ? b : a);
+        return {
+          date: latest.commit.author.date,
+          message: latest.commit.message.split(/\r?\n/)[0],
+          url: latest.html_url,
+        };
+      }
+      if (batch.length < PAGE_SIZE) return null;
+    }
+  }
+
+  /**
+   * This user's commit count and weekly buckets, and the repository total.
+   * /stats/contributors answers 202 while its cache is cold; when the retries
+   * run out the same figures are counted from the commit listings instead.
+   */
+  async #contributions(repo, login) {
+    const stats = await this.#github.get(`/repos/${repo.full_name}/stats/contributors`, { quiet: [202] });
+
+    if (Array.isArray(stats)) {
+      const me = stats.find((c) => c.author?.login?.toLowerCase() === login.toLowerCase());
+      return {
+        mine: me?.total || 0,
+        total: stats.reduce((s, c) => s + (c.total || 0), 0),
+        weeks: (me?.weeks || []).map((w) => [w.w, w.c]),
+      };
+    }
+
+    this.#log.detail(`no statistics for ${repo.full_name}, counting its commits`);
+    const commits = await this.#ownCommits(repo, login);
+    const total = await this.#github.count(`/repos/${repo.full_name}/commits`);
+    if (total === null) {
+      throw new Error(`Could not count ${repo.full_name}. Refusing to render incomplete figures.`);
+    }
+    return {
+      mine: commits.length,
+      total: Math.max(total, commits.length),
+      weeks: commits.map((c) => [weekStart(c.commit.author.date), 1]),
+    };
+  }
+
+  async #walkRepositories(repos, login, since) {
     const languages = new Map();  // language  → bytes attributable to this user
-    const perRepo = new Map();    // repo      → this user's commits
     const weeks = new Map();      // week (ts) → this user's commits
     const owners = new Set();     // accounts this user has actually committed to
     const contributedRepos = [];  // candidates with at least one attributed commit
+    const activity = [];          // per contributed repository: last and recent commits
     let mine = 0;
 
     for (const repo of repos) {
-      const stats = await this.#github.get(`/repos/${repo.full_name}/stats/contributors`);
-      const rows = Array.isArray(stats) ? stats : [];
-      const me = rows.find((c) => c.author?.login?.toLowerCase() === login.toLowerCase());
-      const repoTotal = rows.reduce((s, c) => s + (c.total || 0), 0);
-      const myTotal = me?.total || 0;
+      const lastCommit = await this.#lastCommit(repo, login);
+      if (!lastCommit) continue;
 
-      if (myTotal > 0) {
-        contributedRepos.push(repo);
-        mine += myTotal;
-        // Qualified with the owner for anything not in this account: on its own,
-        // a row reading "core" says nothing about whose core it is.
-        const rowName = repo.owner.login.toLowerCase() === login.toLowerCase()
-          ? repo.name : repo.full_name;
-        perRepo.set(rowName, (perRepo.get(rowName) || 0) + myTotal);
-        owners.add(repo.owner.login.toLowerCase());
-        for (const w of me.weeks || []) {
-          if (!w.c) continue;
-          weeks.set(w.w, (weeks.get(w.w) || 0) + w.c);
-        }
+      const own = await this.#contributions(repo, login);
+      if (own.mine === 0) continue;
+
+      contributedRepos.push(repo);
+      mine += own.mine;
+      owners.add(repo.owner.login.toLowerCase());
+      for (const [week, count] of own.weeks) {
+        if (count) weeks.set(week, (weeks.get(week) || 0) + count);
       }
+
+      let commits30d = 0;
+      if (Date.parse(repo.pushed_at) >= since.getTime()) {
+        const recent = await this.#ownCommits(repo, login, since);
+        commits30d = recent.filter((c) => Date.parse(c.commit.author.date) >= since.getTime()).length;
+      }
+      activity.push({ repo, lastCommit, commits30d });
 
       // Language bytes are scaled by this user's share of the repository's
       // commits. Unweighted, a fork of a mature upstream project would hand him
       // tens of thousands of lines of somebody else's PHP; a 2%-authored
       // repository would outweigh one he wrote alone.
-      const share = repoTotal > 0 ? myTotal / repoTotal : (repo.fork ? 0 : 1);
-      if (share > 0) {
-        const bytes = (await this.#github.get(`/repos/${repo.full_name}/languages`)) || {};
-        for (const [name, n] of Object.entries(bytes)) {
-          languages.set(name, (languages.get(name) || 0) + n * share);
-        }
+      const share = own.mine / Math.max(own.total, own.mine);
+      const bytes = (await this.#github.get(`/repos/${repo.full_name}/languages`)) || {};
+      for (const [name, n] of Object.entries(bytes)) {
+        languages.set(name, (languages.get(name) || 0) + n * share);
       }
 
-      this.#log.detail(`· ${repo.full_name} — ${myTotal} of ${repoTotal} commits`);
+      this.#log.detail(`· ${repo.full_name} — ${own.mine} of ${own.total} commits`);
     }
 
-    return { repos: contributedRepos, languages, perRepo, weeks, owners, mine };
+    return { repos: contributedRepos, languages, weeks, owners, activity, mine };
   }
 
   /**
@@ -170,10 +365,7 @@ export class ProfileCollector {
    * that match nothing and silently yield an all-zero chart.
    */
   #timeline(weeks) {
-    const sunday = new Date();
-    sunday.setUTCHours(0, 0, 0, 0);
-    sunday.setUTCDate(sunday.getUTCDate() - sunday.getUTCDay());
-    const lastWeek = Math.floor(sunday.getTime() / 1000);
+    const lastWeek = weekStart(this.#now());
 
     const timeline = Array.from({ length: TIMELINE_WEEKS }, (_, i) => {
       const week = lastWeek - (TIMELINE_WEEKS - 1 - i) * WEEK;
@@ -208,21 +400,44 @@ export class ProfileCollector {
   }
 
   /**
-   * The self-filling half of the launcher: what was pushed to most recently,
-   * minus anything already pinned by hand and anything on the exclude list.
-   * `pushed_at` rather than commit dates on purpose — the question this answers
-   * is "where was I last week", and a push is the event that says so.
+   * The self-filling half of the launcher: the repositories holding the user's
+   * latest commits, minus anything pinned (here or on GitHub), excluded or
+   * archived. Commit dates rather than `pushed_at`, which bots move. Entries
+   * with no row to go in are dropped before the list is cut to size.
    */
-  #recentlyPushed(repos, profile) {
-    const q = profile.quickAccess;
-    const named = new Set(
-      [...(q.pinned || []).map((p) => p.repo), ...(q.exclude || [])].map((s) => s.toLowerCase())
-    );
-    return repos
-      .filter((r) => !named.has(r.full_name.toLowerCase()))
-      .sort((a, b) => Date.parse(b.pushed_at) - Date.parse(a.pushed_at))
-      .slice(0, q.recentCount ?? 5)
-      .map((r) => ({ repo: r.full_name, label: r.name, owner: r.owner.login }));
+  #recentlyCommitted(activity, profile, skipped) {
+    const q = profile.quickAccess ?? {};
+    const rows = new Set((q.rows ?? []).map((r) => r.id));
+    const login = profile.login.toLowerCase();
+
+    return this.#latestFirst(activity)
+      .filter(({ repo }) => !repo.archived && !skipped.has(repo.full_name.toLowerCase()))
+      .map(({ repo }) => ({
+        repo: repo.full_name,
+        label: displayName(repo, login),
+        row: repo.owner.login.toLowerCase() === login ? "personal" : "orgs",
+      }))
+      .filter((item) => rows.has(item.row))
+      .slice(0, q.recentCount ?? 5);
+  }
+
+  /** Rows of the Lately table. A hidden repository's message is not collected. */
+  #lately(activity, profile, { excluded, hidden }) {
+    return this.#latestFirst(activity)
+      .filter(({ repo }) => !excluded.has(repo.full_name.toLowerCase()))
+      .slice(0, profile.lately?.count ?? 5)
+      .map(({ repo, lastCommit, commits30d }) => ({
+        repo: repo.full_name,
+        label: displayName(repo, profile.login),
+        message: hidden.has(repo.full_name.toLowerCase()) ? null : lastCommit.message,
+        url: lastCommit.url,
+        date: lastCommit.date,
+        commits30d,
+      }));
+  }
+
+  #latestFirst(activity) {
+    return [...activity].sort((a, b) => Date.parse(b.lastCommit.date) - Date.parse(a.lastCommit.date));
   }
 
   /** Sort a name→value map descending and fold everything past `limit` into

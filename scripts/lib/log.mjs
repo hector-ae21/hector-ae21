@@ -17,9 +17,17 @@ export class Log {
     console.log(`  ${message}`);
   }
 
-  /** Something is wrong but the run can still produce an honest page. */
-  warn(message) {
+  /**
+   * Something is wrong but the run can still produce an honest page. With
+   * `annotate`, a GitHub Actions run also shows it as a warning annotation.
+   */
+  warn(message, { annotate = false } = {}) {
     this.#warnings.push(message);
+    if (annotate && process.env.GITHUB_ACTIONS) {
+      const data = message.replace(/%/g, "%25").replace(/\r/g, "%0D").replace(/\n/g, "%0A");
+      console.log(`::warning::${data}`);
+      return;
+    }
     console.warn(`  ! ${message}`);
   }
 

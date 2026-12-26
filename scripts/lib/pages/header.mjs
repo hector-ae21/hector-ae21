@@ -16,9 +16,9 @@
  * say what it is a picture of divides nothing worth dividing.
  *
  * The launcher half is for the owner rather than a visitor: fifteen slots, ten
- * pinned by hand and five that reorder themselves by what was pushed to last.
+ * pinned by hand and five that reorder themselves by the user's latest commits.
  * Its two markers stay quiet and unexplained on purpose — italic for the
- * automatic five, a padlock for what is private. A padlock needs no caption, and
+ * automatic five, a padlock for what is not public. A padlock needs no caption, and
  * this block is for the person who already knows.
  */
 
@@ -88,17 +88,14 @@ ${rows.map((r) => `<tr><td align="right"><sub>${r}</sub></td></tr>`).join("\n")}
       this.log.warn(`quickAccess.pinned holds ${q.pinned.length} entries but maxPinned is ${q.maxPinned} — the rest are not shown`);
     }
 
-    const login = this.profile.login.toLowerCase();
+    const locked = new Set(this.data.locked || []);
     return [
-      ...pinned.map((p) => ({ ...p, label: p.label || p.repo.split("/")[1] })),
-      // An automatic entry lands in a row by who owns it, since that is the only
-      // thing about it this side knows: mine under `personal`, anything else
-      // under `orgs`. Those keep the owner in the label — two accounts here both
-      // have a repository whose bare name says nothing about whose it is.
-      ...(this.data.recent || []).map((r) => {
-        const mine = r.owner.toLowerCase() === login;
-        return { repo: r.repo, label: mine ? r.label : r.repo, row: mine ? "personal" : "orgs", recent: true };
-      }),
+      ...pinned.map((p) => ({
+        ...p,
+        label: p.label || p.repo.split("/")[1],
+        locked: locked.has(p.repo.toLowerCase()),
+      })),
+      ...(this.data.recent || []).map((r) => ({ ...r, recent: true })),
     ];
   }
 
@@ -107,7 +104,7 @@ ${rows.map((r) => `<tr><td align="right"><sub>${r}</sub></td></tr>`).join("\n")}
     // Lock first: it qualifies the link that follows, and trailing it would put
     // the mark where the next separator goes. Sized against the small type it
     // sits in, not the body text.
-    const lock = item.private
+    const lock = item.locked
       ? `${this.links.inlinePicture("lock", "private", 'height="10"')} `
       : "";
     return `${lock}<a href="${this.links.repo(item.repo)}">${name}</a>`;

@@ -18,7 +18,7 @@ function repository(fullName, pushedAt) {
 }
 
 test("discovers every public repository with attributed commits", async () => {
-  const own = repository(`${LOGIN}/http-response-client`, "2026-07-01T00:00:00Z");
+  const own = repository(`${LOGIN}/http-response-client`, "2026-08-11T00:00:00Z");
   const contributed = repository("didactika/prisma-entity", "2026-08-01T00:00:00Z");
   const generatedProfile = repository(`${LOGIN}/${LOGIN}`, "2026-08-12T00:00:00Z");
   const calls = [];
@@ -26,6 +26,17 @@ test("discovers every public repository with attributed commits", async () => {
   const github = {
     async get(path) {
       calls.push(path);
+      if (path.startsWith(`/users/${LOGIN}/repos?`)) return [own, generatedProfile];
+      const commits = path.match(/^\/repos\/([^/]+\/[^/]+)\/commits\?author=/);
+      if (commits) {
+        if (commits[1] === generatedProfile.full_name) return [];
+        const count = commits[1] === contributed.full_name ? 2 : 1;
+        return Array.from({ length: count }, () => ({
+          parents: [{}],
+          html_url: `https://github.com/${commits[1]}/commit/1`,
+          commit: { message: "feat: work", author: { date: "2026-08-10T00:00:00Z" } },
+        }));
+      }
       if (path.startsWith("/search/commits?")) {
         return {
           total_count: 140,
@@ -53,7 +64,10 @@ test("discovers every public repository with attributed commits", async () => {
     },
   };
 
+  github.graphql = async () => null;
+
   const collector = new ProfileCollector({
+    now: () => new Date("2026-08-15T00:00:00Z"),
     github,
     npm: {},
     log: { step() {}, detail() {}, warn() {} },
@@ -68,8 +82,8 @@ test("discovers every public repository with attributed commits", async () => {
   assert.ok(!data.repos.some((repo) => repo.full_name === generatedProfile.full_name));
   assert.equal(data.commitsTotal, 140);
   assert.deepEqual(data.perRepo, [
-    { name: "didactika/prisma-entity", value: 120 },
-    { name: "http-response-client", value: 20 },
+    { name: "didactika/prisma-entity", value: 2 },
+    { name: "http-response-client", value: 1 },
   ]);
   assert.ok(
     calls.some((path) => path.includes("q=author%3Ahector-ae21%20is%3Apublic")),

@@ -39,6 +39,7 @@ export class Profile {
   get copy() { return this.content.copy; }
   get groups() { return this.content.groups; }
   get quickAccess() { return this.content.quickAccess || {}; }
+  get lately() { return this.content.lately || {}; }
 
   projectsIn(groupId) {
     return this.projects.filter((p) => p.group === groupId);
