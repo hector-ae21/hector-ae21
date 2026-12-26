@@ -9,7 +9,7 @@
  */
 
 import { Drawing, MOTION } from "./drawing.mjs";
-import { formatCount } from "../text.mjs";
+import { clipLabel, formatCount } from "../text.mjs";
 
 const ROW_H = 28;
 const BAR_H = 11;
@@ -73,7 +73,6 @@ ${this.text(W / 2, top + 20, "No data yet", { size: 12, fill: this.theme.muted, 
 
     const total = this.items.reduce((s, i) => s + i.value, 0) || 1;
     const max = Math.max(...this.items.map((i) => i.value)) || 1;
-    const clip = this.#clipper(labelW);
 
     const body = this.items.map((item, i) => {
       const y = top + i * ROW_H, mid = y + BAR_H / 2;
@@ -83,7 +82,7 @@ ${this.text(W / 2, top + 20, "No data yet", { size: 12, fill: this.theme.muted, 
       // Each row starts a beat after the one above, so the chart fills top-down
       // rather than all at once — the order of the ranking is the order it draws.
       const d = this.delay(i);
-      return `${this.text(0, mid + 4, clip(this.#label(item)), { size: 11, weight: 600, fill: th.primary })}
+      return `${this.text(0, mid + 4, clipLabel(this.#label(item), labelW), { size: 11, weight: 600, fill: th.primary })}
 <rect x="${labelW}" y="${y}" width="${trackW}" height="${BAR_H}" rx="${RADIUS}" fill="${th.grid}"/>
 <rect class="bar" style="${d}" x="${labelW}" y="${y}" width="${w.toFixed(1)}" height="${BAR_H}" rx="${RADIUS}" fill="${th.brand}"/>
 <g class="fade" style="${d}">${this.text(W, mid + 4, this.#value(item, total), { size: 11, fill: th.secondary, anchor: "end" })}</g>`;
@@ -95,13 +94,6 @@ ${this.text(W / 2, top + 20, "No data yet", { size: 12, fill: this.theme.muted, 
     // Padding here is measured in the chart's own units and scales with it.
     return this.canvas(W + this.padLeft + this.padRight, top + slots * ROW_H + 6,
       `${MOTION}\n<g transform="translate(${this.padLeft},0)">\n${this.#head}\n${body}\n</g>`);
-  }
-
-  /** Labels are clipped to what actually fits: a long repository name at 11px
-   *  would otherwise run straight under its own bar. */
-  #clipper(labelW) {
-    const maxChars = Math.max(6, Math.floor((labelW - 8) / 6.1));
-    return (s) => (s.length > maxChars ? `${s.slice(0, maxChars - 1)}…` : s);
   }
 
   #label(item) {

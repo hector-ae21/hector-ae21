@@ -68,9 +68,8 @@
   },
 
   "lately": {
-    "$comment": "The table under the figures strip: the `count` repositories holding my latest commits, leaving out `quickAccess.exclude`. Repositories in `hideMessages` show a dash instead of the commit message: they are teaching repositories.",
-    "count": 5,
-    "hideMessages": ["hector-ae21/26-27-CIBINT"]
+    "$comment": "The rows of the day-by-day chart: the `count` repositories holding my latest commits, leaving out `quickAccess.exclude`.",
+    "count": 8
   },
 
   "about": {
@@ -187,7 +186,7 @@
       "installs": "Installs, last 30 days",
       "installsNote": "Downloads reported by the npm registry for the last 30 days. Counted per package, and it counts machines rather than people — a CI pipeline installing on every build is in there too.",
       "languages": "Code by language",
-      "lately": "Lately",
+      "recent": "My latest work, day by day",
       "perrepo": "My commits by repository, last 30 days",
       "activity": "My weekly commits, last 52 weeks"
     },

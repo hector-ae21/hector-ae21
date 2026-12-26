@@ -42,6 +42,14 @@ function weekStart(date) {
   return Math.floor(sunday.getTime() / 1000);
 }
 
+/** Midnight UTC opening the first of the `RECENT_WINDOW_DAYS` calendar days
+ *  that end with `now`'s. */
+function windowStart(now) {
+  const today = new Date(now);
+  today.setUTCHours(0, 0, 0, 0);
+  return new Date(today.getTime() - (RECENT_WINDOW_DAYS - 1) * DAY_MS);
+}
+
 /** A repository as named on this profile: qualified with the owner for anything
  *  not in this account, since a row reading "core" says nothing about whose. */
 function displayName(repo, login) {
@@ -66,7 +74,7 @@ export class ProfileCollector {
     const login = profile.login;
     this.#log.step(`Fetching ${login} …`);
 
-    const since = new Date(this.#now().getTime() - RECENT_WINDOW_DAYS * DAY_MS);
+    const since = windowStart(this.#now());
     const launcher = await this.#launcher(profile);
     const candidates = await this.#repositories(profile);
     this.#log.detail(`${candidates.length} public repository candidates discovered`);
@@ -90,7 +98,7 @@ export class ProfileCollector {
       prsMerged,
       recent: this.#recentlyCommitted(totals.activity, profile, launcher.skipped),
       locked: launcher.locked,
-      lately: this.#lately(totals.activity, profile, launcher),
+      activity: this.#dailyActivity(totals.activity, profile, launcher.excluded, since),
       commits30d: totals.activity.reduce((s, a) => s + a.commits30d, 0),
       downloads30d: packages.reduce((s, p) => s + (p.downloads || 0), 0),
       commitsTotal: totals.mine,
@@ -107,7 +115,7 @@ export class ProfileCollector {
   }
 
   /**
-   * Everything the launcher and the Lately table need to know about names listed
+   * Everything the launcher and the activity rows need to know about names listed
    * by hand or pinned on GitHub. Names are lower-cased, and listed ones are
    * resolved through the API so that a renamed repository still matches.
    *
@@ -126,10 +134,9 @@ export class ProfileCollector {
     }
 
     const excluded = await this.#currentNames(q.exclude);
-    const hidden = await this.#currentNames(profile.lately?.hideMessages);
     const onGitHub = await this.#pinnedOnGitHub(profile.login);
 
-    return { locked, excluded, hidden, skipped: new Set([...pinned, ...excluded, ...onGitHub]) };
+    return { locked, excluded, skipped: new Set([...pinned, ...excluded, ...onGitHub]) };
   }
 
   async #currentNames(names = []) {
@@ -269,11 +276,7 @@ export class ProfileCollector {
       if (own.length) {
         const latest = own.reduce((a, b) =>
           Date.parse(b.commit.author.date) > Date.parse(a.commit.author.date) ? b : a);
-        return {
-          date: latest.commit.author.date,
-          message: latest.commit.message.split(/\r?\n/)[0],
-          url: latest.html_url,
-        };
+        return latest.commit.author.date;
       }
       if (batch.length < PAGE_SIZE) return null;
     }
@@ -331,12 +334,14 @@ export class ProfileCollector {
         if (count) weeks.set(week, (weeks.get(week) || 0) + count);
       }
 
-      let commits30d = 0;
+      const days = new Array(RECENT_WINDOW_DAYS).fill(0);
       if (Date.parse(repo.pushed_at) >= since.getTime()) {
-        const recent = await this.#ownCommits(repo, login, since);
-        commits30d = recent.filter((c) => Date.parse(c.commit.author.date) >= since.getTime()).length;
+        for (const c of await this.#ownCommits(repo, login, since)) {
+          const day = Math.floor((Date.parse(c.commit.author.date) - since.getTime()) / DAY_MS);
+          if (day >= 0 && day < days.length) days[day] += 1;
+        }
       }
-      activity.push({ repo, lastCommit, commits30d });
+      activity.push({ repo, lastCommit, days, commits30d: days.reduce((s, n) => s + n, 0) });
 
       // Language bytes are scaled by this user's share of the repository's
       // commits. Unweighted, a fork of a mature upstream project would hand him
@@ -421,23 +426,27 @@ export class ProfileCollector {
       .slice(0, q.recentCount ?? 5);
   }
 
-  /** Rows of the Lately table. A hidden repository's message is not collected. */
-  #lately(activity, profile, { excluded, hidden }) {
-    return this.#latestFirst(activity)
-      .filter(({ repo }) => !excluded.has(repo.full_name.toLowerCase()))
-      .slice(0, profile.lately?.count ?? 5)
-      .map(({ repo, lastCommit, commits30d }) => ({
-        repo: repo.full_name,
-        label: displayName(repo, profile.login),
-        message: hidden.has(repo.full_name.toLowerCase()) ? null : lastCommit.message,
-        url: lastCommit.url,
-        date: lastCommit.date,
-        commits30d,
-      }));
+  /** Commits per day across every counted repository, and per day for each of
+   *  the latest ones. */
+  #dailyActivity(activity, profile, excluded, since) {
+    return {
+      start: since.toISOString().slice(0, 10),
+      total: Array.from({ length: RECENT_WINDOW_DAYS }, (_, day) =>
+        activity.reduce((s, a) => s + a.days[day], 0)),
+      rows: this.#latestFirst(activity)
+        .filter(({ repo }) => !excluded.has(repo.full_name.toLowerCase()))
+        .slice(0, profile.lately?.count ?? 8)
+        .map(({ repo, lastCommit, days }) => ({
+          repo: repo.full_name,
+          label: displayName(repo, profile.login),
+          days,
+          lastCommit,
+        })),
+    };
   }
 
   #latestFirst(activity) {
-    return [...activity].sort((a, b) => Date.parse(b.lastCommit.date) - Date.parse(a.lastCommit.date));
+    return [...activity].sort((a, b) => Date.parse(b.lastCommit) - Date.parse(a.lastCommit));
   }
 
   /** Sort a name→value map descending and fold everything past `limit` into

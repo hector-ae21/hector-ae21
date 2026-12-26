@@ -5,23 +5,11 @@
 export const escapeXml = (s) => String(s).replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-/** Punctuation GitHub could read as Markdown, HTML, a mention, a reference, an
- *  emoji, math or a link. */
-const ACTIVE_CHARS = /[&<>"'`|@#*_~[\]()\\!$:.]/g;
-
-/**
- * One line of untrusted text, such as a commit message, made inert for the
- * generated markdown: first line only, control and format characters removed,
- * cut to `max` characters, and every active character written as an entity.
- */
-export function escapeUntrusted(s, max = 72) {
-  const line = String(s).split(/[\r\n\u2028\u2029]/)[0]
-    .replace(/\t/g, " ")
-    .replace(/[\p{Cc}\p{Cf}]/gu, "")
-    .trim();
-  const chars = [...line];
-  const cut = chars.length > max ? `${chars.slice(0, max - 1).join("")}…` : line;
-  return cut.replace(ACTIVE_CHARS, (c) => `&#${c.codePointAt(0)};`);
+/** A label cut to what fits `width` units at 11px: a long repository name would
+ *  otherwise run into whatever sits beside it. */
+export function clipLabel(s, width) {
+  const maxChars = Math.max(6, Math.floor((width - 8) / 6.1));
+  return s.length > maxChars ? `${s.slice(0, maxChars - 1)}…` : s;
 }
 
 /** 1959 → "2k", 621 → "621". Thousands are rounded to one decimal below ten
