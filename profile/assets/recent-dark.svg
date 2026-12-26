@@ -43,7 +43,7 @@
 <path class="column" style="--d:0.39s" d="M902.3,120V115.1Q902.3,111.1 906.3,111.1H921.1Q925.1,111.1 925.1,115.1V120Z" fill="#58a6ff"/>
 <path class="column" style="--d:0.40s" d="M928.1,120V60.0Q928.1,56.0 932.1,56.0H946.9Q950.9,56.0 950.9,60.0V120Z" fill="#58a6ff"/>
 <path class="column" style="--d:0.42s" d="M953.9,120V62.7Q953.9,58.7 957.9,58.7H972.7Q976.7,58.7 976.7,62.7V120Z" fill="#58a6ff"/>
-<path class="column" style="--d:0.43s" d="M979.7,120V120.0Q979.7,117.3 982.4,117.3H999.8Q1002.5,117.3 1002.5,120.0V120Z" fill="#58a6ff"/>
+<path class="column" style="--d:0.43s" d="M979.7,120V120.0Q979.7,116.4 983.3,116.4H998.9Q1002.5,116.4 1002.5,120.0V120Z" fill="#58a6ff"/>
 <line x1="230" y1="120" x2="1004" y2="120" stroke="#30363d" stroke-width="1"/>
 <g class="fade" style="--d:.5s"><text x="939.5" y="52.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#9198a1" text-anchor="middle">144</text></g>
 <g class="fade" style="--d:0.20s">
