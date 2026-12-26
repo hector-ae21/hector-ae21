@@ -62,6 +62,7 @@ export class ProfileGenerator {
       [d.repos.length, "Repositories"],
       [d.orgs, "Organisations"],
       [d.prsMerged, "Merged pull requests"],
+      [d.commits30d, "My commits · 30 days"],
       [d.commits12mo, "My commits · 12 mo"],
       [d.commitsTotal, "My commits · total"],
     ];

@@ -9,6 +9,7 @@
 import { escapeXml } from "../text.mjs";
 import { HeaderTable } from "./header.mjs";
 import { StackTable } from "./stack-table.mjs";
+import { LatelyTable } from "./lately-table.mjs";
 
 export class ReadmePage {
   constructor({ profile, data, links, log, stamp }) {
@@ -50,7 +51,7 @@ ${p.about.points.map((point) => `- ${point}`).join("\n")}
 
 ${this.links.picture("stats", "Profile statistics")}
 
-${grid}
+${this.#lately(c)}${grid}
 
 ${this.links.picture("activity", c.metrics.activity)}
 
@@ -64,6 +65,11 @@ ${StackTable.render(p.stack)}
 
 ${this.#footer(c)}
 `;
+  }
+
+  #lately(c) {
+    if (!this.data.lately?.length) return "";
+    return `### ${c.metrics.lately}\n\n${LatelyTable.render(this.data.lately, this.links)}\n\n`;
   }
 
   #footer(c) {
