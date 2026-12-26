@@ -2,10 +2,11 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import { HeaderTable } from "../scripts/lib/pages/header.mjs";
-import { LatelyTable } from "../scripts/lib/pages/lately-table.mjs";
+import { level, quartiles, RecentChart } from "../scripts/lib/drawings/recent-chart.mjs";
+import { ReadmePage } from "../scripts/lib/pages/readme.mjs";
 import { ProfileCollector } from "../scripts/lib/sources/collector.mjs";
 import { GitHubClient } from "../scripts/lib/sources/github.mjs";
-import { escapeUntrusted } from "../scripts/lib/text.mjs";
+import { Theme } from "../scripts/lib/theme.mjs";
 import { commit, fakeGitHub, LOGIN, NOW, repository } from "./fake-github.mjs";
 
 const mine = (name, date, extra) => repository(`${LOGIN}/${name}`, { commits: [commit(date)], ...extra });
@@ -136,53 +137,86 @@ test("stops the run when the fallback fails too", async () => {
   await assert.rejects(collect(world), /Refusing to render/);
 });
 
-test("charts the last 30 days and lists the latest repositories", async () => {
+test("counts 30 UTC calendar days, dense, and lists the latest repositories", async () => {
   const repos = [
     mine("busy", day(20), {
       commits: [
-        commit(day(20), "feat: newest\n\nbody"),
-        commit(day(19)),
+        commit(day(26)),
+        commit(day(20)),
+        commit(day(20)),
         commit(day(18), "Merge", { merge: true }),
-        commit("2026-10-01T00:00:00Z"),
+        commit("2026-11-27T00:00:00Z"),
+        commit("2026-11-26T23:59:59Z"),
       ],
     }),
-    mine("Teaching", day(10)),
+    mine("older", day(10)),
     mine(LOGIN, day(25)),
     mine("stale", "2026-01-01T00:00:00Z"),
+    mine("hidden", day(26), { private: true }),
   ];
   const { data } = await collect({ repos }, {
     quickAccess: quickAccess({ exclude: [`${LOGIN}/${LOGIN}`] }),
-    lately: { count: 3, hideMessages: [`${LOGIN}/teaching`] },
+    lately: { count: 3 },
   });
+  const { start, total, rows } = data.activity;
+  const sum = (days) => days.reduce((s, n) => s + n, 0);
 
-  assert.equal(data.commits30d, 4);
-  assert.deepEqual(data.perRepo, [
-    { name: "busy", value: 2 }, { name: "Teaching", value: 1 }, { name: LOGIN, value: 1 },
-  ]);
-  assert.deepEqual(data.lately.map((l) => [l.label, l.message, l.commits30d]), [
-    ["busy", "feat: newest", 2], ["Teaching", null, 1], ["stale", "feat: work", 0],
-  ]);
-
-  const table = LatelyTable.render(data.lately, links);
-  assert.match(table, /<sub>—<\/sub><\/td><td nowrap><sub>2026-12-10</);
-  assert.equal(table.split("\n").length, 6);
+  assert.equal(start, "2026-11-27");
+  assert.equal(total.length, 30);
+  assert.deepEqual([total[0], total[13], total[23], total[24], total[28], total[29]], [1, 1, 2, 0, 1, 1]);
+  assert.equal(sum(total), data.commits30d);
+  assert.equal(data.commits30d, 6);
+  assert.deepEqual(rows.map((r) => [r.label, r.days.length, sum(r.days)]),
+    [["busy", 30, 4], ["older", 30, 1], ["stale", 30, 0]]);
+  assert.equal(sum(data.perRepo.map((r) => r.value)), data.commits30d);
 });
 
-test("makes commit messages inert", () => {
-  const hostile = "a | `b` @user #1 <img src=x> [c](http://e.vil) www.e.vil :tada: $x$ **d**\u0007\u202e\nsecond";
-  const escaped = escapeUntrusted(hostile, 200);
-
-  assert.doesNotMatch(escaped.replace(/&#\d+;/g, ""), /[|`@#<>[\]():.$*\u0007\u202e]/);
-  assert.doesNotMatch(escaped, /second/);
-  assert.equal(
-    escaped.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))),
-    hostile.split("\n")[0].replace(/[\u0007\u202e]/g, ""),
-  );
+test("steps cells by the quartiles of the non-zero days", () => {
+  const limits = quartiles([0, 8, 1, 2, 0, 3, 4, 5, 6, 7]);
+  assert.deepEqual(limits, [2, 4, 6]);
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 8].map((v) => level(v, limits)), [0, 1, 1, 2, 2, 3, 3, 4, 4]);
+  assert.equal(level(1, quartiles([1])), 1);
+  assert.deepEqual([1, 9].map((v) => level(v, quartiles([1, 1, 1, 1, 9]))), [1, 4]);
 });
 
-test("cuts a commit message to 72 characters", () => {
-  assert.equal(escapeUntrusted("x".repeat(100)), `${"x".repeat(71)}…`);
-  assert.equal(escapeUntrusted("x".repeat(72)), "x".repeat(72));
+const activity = (commitsOnLastDay) => {
+  const days = Array.from({ length: 30 }, (_, i) => (i === 29 ? commitsOnLastDay : 0));
+  return { start: "2026-11-27", total: days, rows: [{ label: "only", days, lastCommit: day(26) }] };
+};
+
+test("draws one repository holding one commit, and says so when there is none", () => {
+  const svg = new RecentChart(new Theme("light"), activity(1), "Title").render();
+
+  assert.equal(svg.match(/class="column"/g).length, 1);
+  assert.equal(svg.match(/fill-opacity="0\.45"/g).length, 2, "the cell and its legend step");
+  assert.match(svg, />1<\/text>/);
+  assert.match(svg, />27 Nov<\/text>/);
+  assert.match(svg, />26 Dec<\/text>/);
+  assert.match(new RecentChart(new Theme("dark"), activity(0), "Title").render(), />No data yet</);
+});
+
+test("puts the day-by-day chart between the bars and the year, and no table", () => {
+  const empty = { nav: { sections: [] }, quickAccess: {}, login: LOGIN };
+  const readme = new ReadmePage({
+    profile: {
+      ...empty,
+      about: { heading: "About", points: [] },
+      stack: { heading: "Stack", groups: [] },
+      copy: { metrics: { heading: "Code", note: "" }, footer: "" },
+      user: {},
+    },
+    data: { recent: [], activity: activity(1) },
+    links: {
+      picture: (base, alt) => `[${base}:${alt}]`,
+      chartGrid: () => "[bars]",
+      inlinePicture: () => "",
+    },
+    log: { warn() {} },
+    stamp: "2026-12-26",
+  }).render();
+
+  assert.match(readme, /\[bars\]\s+\[recent:My commits per day[^\]]+1 latest[^\]]+\]\s+\[activity:/);
+  assert.doesNotMatch(readme, /Lately|<th/);
 });
 
 test("reads counts from the Link header and treats empty repositories as empty", async (t) => {

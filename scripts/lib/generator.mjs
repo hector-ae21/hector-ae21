@@ -20,6 +20,7 @@ import { LockIcon } from "./drawings/lock-icon.mjs";
 import { KpiStrip } from "./drawings/kpi-strip.mjs";
 import { BarChart } from "./drawings/bar-chart.mjs";
 import { ActivityChart } from "./drawings/activity-chart.mjs";
+import { RecentChart } from "./drawings/recent-chart.mjs";
 
 export class ProfileGenerator {
   constructor({ profile, data, log, paths = PATHS }) {
@@ -95,6 +96,8 @@ export class ProfileGenerator {
     // Repository names are long; give the label column extra room before clipping.
     await this.assets.writeDrawing("perrepo", mode,
       new BarChart(theme, d.perRepo, { ...right, unit: "count", title: m.perrepo, rows, labelPct: 0.46 }));
+    await this.assets.writeDrawing("recent", mode,
+      new RecentChart(theme, d.activity, m.recent));
     await this.assets.writeDrawing("activity", mode,
       new ActivityChart(theme, d.timeline, m.activity));
   }
