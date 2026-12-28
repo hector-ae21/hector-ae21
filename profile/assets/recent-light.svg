@@ -43,11 +43,11 @@
 <path class="column" style="--d:0.39s" d="M902.3,120V61.3Q902.3,57.3 906.3,57.3H921.1Q925.1,57.3 925.1,61.3V120Z" fill="#0969da"/>
 <path class="column" style="--d:0.40s" d="M928.1,120V99.6Q928.1,95.6 932.1,95.6H946.9Q950.9,95.6 950.9,99.6V120Z" fill="#0969da"/>
 <path class="column" style="--d:0.42s" d="M953.9,120V80.0Q953.9,76.0 957.9,76.0H972.7Q976.7,76.0 976.7,80.0V120Z" fill="#0969da"/>
-<path class="column" style="--d:0.43s" d="M979.7,120V113.8Q979.7,109.8 983.7,109.8H998.5Q1002.5,109.8 1002.5,113.8V120Z" fill="#0969da"/>
+<path class="column" style="--d:0.43s" d="M979.7,120V77.3Q979.7,73.3 983.7,73.3H998.5Q1002.5,73.3 1002.5,77.3V120Z" fill="#0969da"/>
 <line x1="230" y1="120" x2="1004" y2="120" stroke="#d0d7de" stroke-width="1"/>
 <g class="fade" style="--d:.5s"><text x="887.9" y="52.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#59636e" text-anchor="middle">144</text></g>
 <g class="fade" style="--d:0.20s">
-<text x="0" y="145" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">didactika/docs</text>
+<text x="0" y="145" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">ai_sharedgraph-docs</text>
 <rect x="231.5" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="257.3" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="283.1" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
@@ -58,11 +58,11 @@
 <rect x="412.1" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="437.9" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="463.7" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="489.5" y="134" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
+<rect x="489.5" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="515.3" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="541.1" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="566.9" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="592.7" y="134" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.81"/>
+<rect x="592.7" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="618.5" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="644.3" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="670.1" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
@@ -76,12 +76,12 @@
 <rect x="876.5" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="902.3" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="928.1" y="134" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="953.9" y="134" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.81"/>
-<rect x="979.7" y="134" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.81"/>
+<rect x="953.9" y="134" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="1"/>
+<rect x="979.7" y="134" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.63"/>
 <text x="1060" y="145" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#818b98" text-anchor="end">28 Dec</text>
 </g>
 <g class="fade" style="--d:0.27s">
-<text x="0" y="165" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">kitsuform</text>
+<text x="0" y="165" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">didactika/moodle-local_servicemanag…</text>
 <rect x="231.5" y="154" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="257.3" y="154" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="283.1" y="154" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
@@ -108,14 +108,14 @@
 <rect x="824.9" y="154" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="850.7" y="154" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="876.5" y="154" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="902.3" y="154" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="1"/>
-<rect x="928.1" y="154" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="1"/>
-<rect x="953.9" y="154" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="979.7" y="154" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
+<rect x="902.3" y="154" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
+<rect x="928.1" y="154" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
+<rect x="953.9" y="154" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
+<rect x="979.7" y="154" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.63"/>
 <text x="1060" y="165" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#818b98" text-anchor="end">28 Dec</text>
 </g>
 <g class="fade" style="--d:0.34s">
-<text x="0" y="185" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">octoform</text>
+<text x="0" y="185" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">ai_sharedgraph</text>
 <rect x="231.5" y="174" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="257.3" y="174" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="283.1" y="174" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
@@ -141,15 +141,15 @@
 <rect x="799.1" y="174" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="824.9" y="174" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="850.7" y="174" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="876.5" y="174" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="1"/>
-<rect x="902.3" y="174" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="1"/>
-<rect x="928.1" y="174" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
-<rect x="953.9" y="174" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="979.7" y="174" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
+<rect x="876.5" y="174" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
+<rect x="902.3" y="174" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
+<rect x="928.1" y="174" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
+<rect x="953.9" y="174" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
+<rect x="979.7" y="174" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="1"/>
 <text x="1060" y="185" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#818b98" text-anchor="end">28 Dec</text>
 </g>
 <g class="fade" style="--d:0.41s">
-<text x="0" y="205" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">resilientmq/prisma-connector</text>
+<text x="0" y="205" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">didactika/prisma-autoread</text>
 <rect x="231.5" y="194" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="257.3" y="194" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="283.1" y="194" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
@@ -178,15 +178,15 @@
 <rect x="876.5" y="194" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="902.3" y="194" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="928.1" y="194" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="953.9" y="194" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
+<rect x="953.9" y="194" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.81"/>
 <rect x="979.7" y="194" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
 <text x="1060" y="205" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#818b98" text-anchor="end">28 Dec</text>
 </g>
 <g class="fade" style="--d:0.48s">
-<text x="0" y="225" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">resilientmq/mongoose-connector</text>
+<text x="0" y="225" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">didactika/moodle-smarturlplayer_bun…</text>
 <rect x="231.5" y="214" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="257.3" y="214" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="283.1" y="214" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
+<rect x="257.3" y="214" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.63"/>
+<rect x="283.1" y="214" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.63"/>
 <rect x="308.9" y="214" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="334.7" y="214" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="360.5" y="214" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
@@ -212,12 +212,12 @@
 <rect x="876.5" y="214" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="902.3" y="214" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="928.1" y="214" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="953.9" y="214" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
+<rect x="953.9" y="214" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="979.7" y="214" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
 <text x="1060" y="225" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#818b98" text-anchor="end">28 Dec</text>
 </g>
 <g class="fade" style="--d:0.55s">
-<text x="0" y="245" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">resilientmq/core</text>
+<text x="0" y="245" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">didactika/docs</text>
 <rect x="231.5" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="257.3" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="283.1" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
@@ -228,11 +228,11 @@
 <rect x="412.1" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="437.9" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="463.7" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="489.5" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
+<rect x="489.5" y="234" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
 <rect x="515.3" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="541.1" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="566.9" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="592.7" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
+<rect x="592.7" y="234" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
 <rect x="618.5" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="644.3" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="670.1" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
@@ -246,15 +246,15 @@
 <rect x="876.5" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="902.3" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="928.1" y="234" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="953.9" y="234" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.63"/>
-<rect x="979.7" y="234" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
+<rect x="953.9" y="234" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
+<rect x="979.7" y="234" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="1"/>
 <text x="1060" y="245" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#818b98" text-anchor="end">28 Dec</text>
 </g>
 <g class="fade" style="--d:0.62s">
-<text x="0" y="265" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">ai_sharedgraph</text>
+<text x="0" y="265" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">didactika/moodle-mod_smarturl</text>
 <rect x="231.5" y="254" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="257.3" y="254" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="283.1" y="254" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
+<rect x="257.3" y="254" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.81"/>
+<rect x="283.1" y="254" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.81"/>
 <rect x="308.9" y="254" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="334.7" y="254" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="360.5" y="254" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
@@ -280,12 +280,12 @@
 <rect x="876.5" y="254" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="902.3" y="254" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="928.1" y="254" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="953.9" y="254" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.63"/>
-<rect x="979.7" y="254" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
+<rect x="953.9" y="254" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
+<rect x="979.7" y="254" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.63"/>
 <text x="1060" y="265" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#818b98" text-anchor="end">28 Dec</text>
 </g>
 <g class="fade" style="--d:0.69s">
-<text x="0" y="285" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">ai_rup-flow-docs</text>
+<text x="0" y="285" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="11" font-weight="600" fill="#1f2328" text-anchor="start">didactika/moodle-local_multidash</text>
 <rect x="231.5" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="257.3" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="283.1" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
@@ -295,8 +295,8 @@
 <rect x="386.3" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="412.1" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="437.9" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="463.7" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="489.5" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
+<rect x="463.7" y="274" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="1"/>
+<rect x="489.5" y="274" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.63"/>
 <rect x="515.3" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="541.1" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="566.9" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
@@ -313,9 +313,9 @@
 <rect x="850.7" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="876.5" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
 <rect x="902.3" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
-<rect x="928.1" y="274" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.81"/>
-<rect x="953.9" y="274" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="1"/>
-<rect x="979.7" y="274" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.63"/>
+<rect x="928.1" y="274" width="22.8" height="14" rx="3" fill="#e4e8ed"/>
+<rect x="953.9" y="274" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.45"/>
+<rect x="979.7" y="274" width="22.8" height="14" rx="3" fill="#0969da" fill-opacity="0.81"/>
 <text x="1060" y="285" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#818b98" text-anchor="end">28 Dec</text>
 </g>
 <text x="231.5" y="302" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="400" fill="#818b98" text-anchor="start">29 Nov</text>

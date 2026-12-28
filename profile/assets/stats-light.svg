@@ -25,22 +25,22 @@
 </g>
 <line x1="354.6666666666667" y1="24" x2="354.6666666666667" y2="62" stroke="#e4e8ed" stroke-width="1"/>
 <g class="rise" style="--d:0.14s">
-<text x="442.33333333333337" y="50" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#1f2328" text-anchor="middle">1k</text>
+<text x="442.33333333333337" y="50" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#1f2328" text-anchor="middle">1.1k</text>
 <text x="442.33333333333337" y="72" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#818b98" text-anchor="middle">MERGED PULL REQUESTS</text>
 </g>
 <line x1="530" y1="24" x2="530" y2="62" stroke="#e4e8ed" stroke-width="1"/>
 <g class="rise" style="--d:0.21s">
-<text x="617.6666666666666" y="50" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#1f2328" text-anchor="middle">868</text>
+<text x="617.6666666666666" y="50" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#1f2328" text-anchor="middle">950</text>
 <text x="617.6666666666666" y="72" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#818b98" text-anchor="middle">MY COMMITS · 30 DAYS</text>
 </g>
 <line x1="705.3333333333334" y1="24" x2="705.3333333333334" y2="62" stroke="#e4e8ed" stroke-width="1"/>
 <g class="rise" style="--d:0.28s">
-<text x="793" y="50" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#1f2328" text-anchor="middle">1.9k</text>
+<text x="793" y="50" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#1f2328" text-anchor="middle">2k</text>
 <text x="793" y="72" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#818b98" text-anchor="middle">MY COMMITS · 12 MO</text>
 </g>
 <line x1="880.6666666666667" y1="24" x2="880.6666666666667" y2="62" stroke="#e4e8ed" stroke-width="1"/>
 <g class="rise" style="--d:0.35s">
-<text x="968.3333333333334" y="50" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#1f2328" text-anchor="middle">2.3k</text>
+<text x="968.3333333333334" y="50" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#1f2328" text-anchor="middle">2.4k</text>
 <text x="968.3333333333334" y="72" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="10" font-weight="600" fill="#818b98" text-anchor="middle">MY COMMITS · TOTAL</text>
 </g>
 </svg>
