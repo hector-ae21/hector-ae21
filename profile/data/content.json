@@ -43,22 +43,23 @@
   },
 
   "quickAccess": {
-    "$comment": "The launcher rows under the nav. Fifteen slots at most: up to `maxPinned` chosen here by hand, and `recentCount` filled automatically with the repositories holding my latest commits (never one pinned here or on GitHub, excluded or archived) — that half reorders itself. Rows are unlabelled and unruled on purpose; ranging them right against the centred navigation above is enough to tell the two apart. A pinned entry that is not public gets a padlock: the generator asks the API, so nothing here says it. `label` defaults to the repository name.",
+    "$comment": "The launcher rows under the nav. Three of them: my projects, the repositories of my classes and, last, the `recentCount` holding my latest commits (never one pinned here or on GitHub, excluded or archived), which reorder themselves and fit on one line. Rows are unlabelled and unruled on purpose; ranging them right against the centred navigation above is enough to tell the two apart. A pinned entry that is not public gets a padlock: the generator asks the API, so nothing here says it. `label` defaults to the repository name.",
     "maxPinned": 10,
     "recentCount": 5,
     "rows": [
+      { "id": "projects" },
       { "id": "university" },
       { "id": "personal" }
     ],
-    "$rows": "There is no `orgs` row: a row of somebody else's repositories under my own read as their work on my page. An automatic entry whose row is not listed here is simply dropped, so today the five automatic slots hold the latest of my own repositories that are not already listed or pinned.",
+    "$rows": "`personal` holds the automatic entries. There is no `orgs` row: a row of somebody else's repositories under my own read as their work on my page. An automatic entry whose row is not listed here is simply dropped.",
     "pinned": [
-      { "repo": "hector-ae21/26-27-CIBINT", "label": "26-27-CIBINT", "row": "university" },
-      { "repo": "hector-ae21/CIBINT", "label": "CIBINT", "row": "university" },
-      { "repo": "mmasias/TDHector", "label": "TDHector", "row": "personal" },
-      { "repo": "hector-ae21/http-response-client", "row": "personal" },
-      { "repo": "hector-ae21/moodle-local_digitalta", "label": "digitalta-plugin", "row": "personal" },
-      { "repo": "hector-ae21/moodle-theme_digitalta", "label": "digitalta-theme", "row": "personal" },
-      { "repo": "hector-ae21/octoform", "row": "personal" }
+      { "repo": "mmasias/TDHector", "label": "TDHector", "row": "projects" },
+      { "repo": "hector-ae21/octoform", "row": "projects" },
+      { "repo": "hector-ae21/kitsuform", "row": "projects" },
+      { "repo": "hector-ae21/ai_rup-flow", "row": "projects" },
+      { "repo": "hector-ae21/ai_sharedgraph", "row": "projects" },
+      { "repo": "hector-ae21/26-27-CIBINT", "row": "university" },
+      { "repo": "hector-ae21/CIBINT", "row": "university" }
     ],
     "exclude": [
       "didactika/.github",
