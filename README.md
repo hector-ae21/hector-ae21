@@ -14,7 +14,7 @@
 </picture><br><sub><a href="https://github.com/hector-ae21/hector-ae21/blob/main/profile/pages/packages.md">Packages</a> · <a href="https://github.com/hector-ae21/hector-ae21/blob/main/profile/pages/moodle.md">Moodle</a> · <a href="https://github.com/hector-ae21/hector-ae21/blob/main/profile/pages/stack.md">Stack</a></sub><br><sub><strong>Organizations</strong> · <a href="https://github.com/didactika">Didactika</a> / <a href="https://github.com/resilientmq">ResilientMQ</a></sub></td></tr>
 <tr><td align="right"><sub><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/hector-ae21/hector-ae21/main/profile/assets/lock-dark.svg"><img alt="private" src="https://raw.githubusercontent.com/hector-ae21/hector-ae21/main/profile/assets/lock-light.svg" height="10"></picture> <a href="https://github.com/mmasias/TDHector">TDHector</a> / <a href="https://github.com/hector-ae21/octoform">octoform</a> / <a href="https://github.com/hector-ae21/kitsuform">kitsuform</a> / <a href="https://github.com/hector-ae21/ai_rup-flow">ai_rup-flow</a> / <a href="https://github.com/hector-ae21/ai_sharedgraph">ai_sharedgraph</a></sub></td></tr>
 <tr><td align="right"><sub><a href="https://github.com/hector-ae21/26-27-CIBINT">26-27-CIBINT</a> / <a href="https://github.com/hector-ae21/CIBINT">CIBINT</a></sub></td></tr>
-<tr><td align="right"><sub><a href="https://github.com/hector-ae21/ai_sharedgraph-docs"><em>ai_sharedgraph-docs</em></a> / <a href="https://github.com/hector-ae21/octoform-action"><em>octoform-action</em></a> / <a href="https://github.com/hector-ae21/hector-ae21.github.io"><em>hector-ae21.github.io</em></a> / <a href="https://github.com/hector-ae21/ai_rup-flow-docs"><em>ai_rup-flow-docs</em></a> / <a href="https://github.com/hector-ae21/http-response-client-docs"><em>http-response-client-docs</em></a></sub></td></tr>
+<tr><td align="right"><sub><a href="https://github.com/hector-ae21/hector-ae21.github.io"><em>hector-ae21.github.io</em></a> / <a href="https://github.com/hector-ae21/ai_rup-flow-docs"><em>ai_rup-flow-docs</em></a> / <a href="https://github.com/hector-ae21/http-response-client-docs"><em>http-response-client-docs</em></a> / <a href="https://github.com/hector-ae21/ai_sharedgraph-docs"><em>ai_sharedgraph-docs</em></a> / <a href="https://github.com/hector-ae21/kitsuform-docs"><em>kitsuform-docs</em></a></sub></td></tr>
 </table>
 
 ## About
@@ -68,6 +68,7 @@
 
 <p align="center">
   <em>Built to be rebuilt: this page regenerates itself.</em><br>
+  <a href="https://harrechea.dev">harrechea.dev</a> ·
   <a href="https://www.linkedin.com/in/hector-arrechea/">LinkedIn</a> ·
   <a href="https://orcid.org/0009-0008-0090-3927">ORCID</a> ·
   <a href="https://www.npmjs.com/~hector21">npm</a> ·
