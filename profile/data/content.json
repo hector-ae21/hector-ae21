@@ -5,6 +5,7 @@
     "login": "hector-ae21",
     "name": "Hector Arrechea",
     "location": "Santander, Spain",
+    "website": "https://harrechea.dev",
     "linkedin": "https://www.linkedin.com/in/hector-arrechea/",
     "npm": "https://www.npmjs.com/~hector21",
     "kofi": "https://ko-fi.com/hectorae21",
@@ -81,6 +82,12 @@
       "Computer engineer, five years building software. Degree at Universidad Europea del Atlántico, master's in cybersecurity at UNIR.",
       "I would rather learn a job by doing it than by reading about it, and I go looking for the problems that did not work the first time.",
       "I work best with people around and where an idea can be tried instead of argued about. Happy to lead when a project needs someone to."
+    ],
+    "$pointsEs": "The same three lines in Spanish, in the same order, for the Spanish pages of harrechea.dev. The profile itself does not print them.",
+    "pointsEs": [
+      "Ingeniero informático, cinco años desarrollando software. Grado en la Universidad Europea del Atlántico y máster en Ciberseguridad en la UNIR.",
+      "Prefiero aprender un trabajo haciéndolo que leyendo sobre él, y voy a buscar los problemas que no salieron a la primera.",
+      "Trabajo mejor con gente alrededor y donde una idea se puede probar en lugar de discutirla. No me importa liderar cuando un proyecto necesita que alguien lo haga."
     ]
   },
 

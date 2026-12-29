@@ -77,6 +77,7 @@ ${this.#footer(c)}
     const user = this.profile.user;
     return `<p align="center">
   <em>${escapeXml(c.footer)}</em><br>
+  <a href="${user.website}">harrechea.dev</a> ·
   <a href="${user.linkedin}">LinkedIn</a> ·
   <a href="${user.orcid}">ORCID</a> ·
   <a href="${user.npm}">npm</a> ·
